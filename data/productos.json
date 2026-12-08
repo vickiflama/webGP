@@ -1,6 +1,6 @@
 {
-  "ultima_actualizacion": "2026-12-07T22:20:56.834Z",
-  "total": 3077,
+  "ultima_actualizacion": "2026-12-08T21:02:50.511Z",
+  "total": 3081,
   "envases": {
     "2776": {
       "precio": 24000,
@@ -757,7 +757,7 @@
       "rubro": "PASTAS SECAS",
       "precio": 42708.569,
       "descuento": 0,
-      "stock": 5,
+      "stock": 16,
       "retornable": null
     },
     {
@@ -889,7 +889,7 @@
       "rubro": "PASTAS SECAS",
       "precio": 21982.343,
       "descuento": 0,
-      "stock": 46,
+      "stock": 43,
       "retornable": null
     },
     {
@@ -961,7 +961,7 @@
       "rubro": "PASTAS SECAS",
       "precio": 28262.933,
       "descuento": 0,
-      "stock": 8,
+      "stock": 19,
       "retornable": null
     },
     {
@@ -1045,7 +1045,7 @@
       "rubro": "PASTAS SECAS",
       "precio": 21982.343,
       "descuento": 0,
-      "stock": 27,
+      "stock": 25,
       "retornable": null
     },
     {
@@ -1105,7 +1105,7 @@
       "rubro": "PASTAS SECAS",
       "precio": 34543.802,
       "descuento": 0,
-      "stock": 6,
+      "stock": 17,
       "retornable": null
     },
     {
@@ -1141,7 +1141,7 @@
       "rubro": "PASTAS SECAS",
       "precio": 29309.791,
       "descuento": 0,
-      "stock": 19,
+      "stock": 35,
       "retornable": null
     },
     {
@@ -1393,7 +1393,7 @@
       "rubro": "PASTAS SECAS",
       "precio": 15287.52,
       "descuento": 0,
-      "stock": 4,
+      "stock": 15,
       "retornable": null
     },
     {
@@ -1429,7 +1429,7 @@
       "rubro": "PASTAS SECAS",
       "precio": 20383.36,
       "descuento": 0,
-      "stock": 20,
+      "stock": 17,
       "retornable": null
     },
     {
@@ -2401,7 +2401,7 @@
       "rubro": "LACTEOS",
       "precio": 88776,
       "descuento": 0,
-      "stock": 1,
+      "stock": 21,
       "retornable": null
     },
     {
@@ -2785,7 +2785,7 @@
       "rubro": "SAL",
       "precio": 14032.283,
       "descuento": 0,
-      "stock": 18,
+      "stock": 17,
       "retornable": null
     },
     {
@@ -2809,7 +2809,7 @@
       "rubro": "SAL",
       "precio": 20824.059,
       "descuento": 0,
-      "stock": 65,
+      "stock": 62,
       "retornable": null
     },
     {
@@ -3001,7 +3001,7 @@
       "rubro": "ARROZ",
       "precio": 13600.001,
       "descuento": 0,
-      "stock": 45,
+      "stock": 51,
       "retornable": null
     },
     {
@@ -3025,7 +3025,7 @@
       "rubro": "ARROZ",
       "precio": 7679.999,
       "descuento": 0,
-      "stock": 129,
+      "stock": 126,
       "retornable": null
     },
     {
@@ -3085,7 +3085,7 @@
       "rubro": "ARROZ",
       "precio": 8200.001,
       "descuento": 0,
-      "stock": 303,
+      "stock": 309,
       "retornable": null
     },
     {
@@ -3241,7 +3241,7 @@
       "rubro": "CONSERVAS Y COMESTIBLES",
       "precio": 25414.565,
       "descuento": 0,
-      "stock": 23,
+      "stock": 20,
       "retornable": null
     },
     {
@@ -3529,7 +3529,7 @@
       "rubro": "LACTEOS",
       "precio": 21900.001,
       "descuento": 0,
-      "stock": 130,
+      "stock": 123,
       "retornable": null
     },
     {
@@ -3541,7 +3541,7 @@
       "rubro": "LACTEOS",
       "precio": 21900.008,
       "descuento": 0,
-      "stock": 84,
+      "stock": 80,
       "retornable": null
     },
     {
@@ -3589,7 +3589,7 @@
       "rubro": "LACTEOS",
       "precio": 30900,
       "descuento": 0,
-      "stock": 20,
+      "stock": 17,
       "retornable": null
     },
     {
@@ -3854,18 +3854,6 @@
       "precio": 202011.939,
       "descuento": 0,
       "stock": 11,
-      "retornable": null
-    },
-    {
-      "id": 799,
-      "nombre": "BIZC. ARROZ SAL GALLO  60*50+10G",
-      "unidadesBulto": 60,
-      "codBarra": "7790070106117",
-      "familia": "SALUDABLES",
-      "rubro": "SNACKS SALUDABLES",
-      "precio": 67321.661,
-      "descuento": 0,
-      "stock": 6,
       "retornable": null
     },
     {
@@ -4213,7 +4201,7 @@
       "rubro": "CONSERVAS Y COMESTIBLES",
       "precio": 40919.999,
       "descuento": 0,
-      "stock": 45,
+      "stock": 55,
       "retornable": null
     },
     {
@@ -4489,7 +4477,7 @@
       "rubro": "MAYONESAS Y ADEREZOS",
       "precio": 38280,
       "descuento": 0,
-      "stock": 39,
+      "stock": 36,
       "retornable": null
     },
     {
@@ -4501,7 +4489,7 @@
       "rubro": "MAYONESAS Y ADEREZOS",
       "precio": 43920,
       "descuento": 0,
-      "stock": 33,
+      "stock": 29,
       "retornable": null
     },
     {
@@ -4513,7 +4501,7 @@
       "rubro": "MAYONESAS Y ADEREZOS",
       "precio": 66743.975,
       "descuento": 0,
-      "stock": 24,
+      "stock": 23,
       "retornable": null
     },
     {
@@ -4549,7 +4537,7 @@
       "rubro": "MAYONESAS Y ADEREZOS",
       "precio": 19040.633,
       "descuento": 0,
-      "stock": 20,
+      "stock": 19,
       "retornable": null
     },
     {
@@ -4597,7 +4585,7 @@
       "rubro": "MAYONESAS Y ADEREZOS",
       "precio": 18072.548,
       "descuento": 0,
-      "stock": 35,
+      "stock": 32,
       "retornable": null
     },
     {
@@ -4609,7 +4597,7 @@
       "rubro": "MAYONESAS Y ADEREZOS",
       "precio": 23362.353,
       "descuento": 0,
-      "stock": 8,
+      "stock": 7,
       "retornable": null
     },
     {
@@ -4621,7 +4609,7 @@
       "rubro": "ACEITES",
       "precio": 74340.004,
       "descuento": 0,
-      "stock": 21,
+      "stock": 20,
       "retornable": null
     },
     {
@@ -4669,7 +4657,7 @@
       "rubro": "ACEITES",
       "precio": 74970,
       "descuento": 0,
-      "stock": 16,
+      "stock": 13,
       "retornable": null
     },
     {
@@ -4681,7 +4669,7 @@
       "rubro": "AGUA",
       "precio": 4723.716,
       "descuento": 0,
-      "stock": 55,
+      "stock": 54,
       "retornable": null
     },
     {
@@ -4909,7 +4897,7 @@
       "rubro": "GASEOSAS",
       "precio": 22140,
       "descuento": 0,
-      "stock": 56,
+      "stock": 55,
       "retornable": null
     },
     {
@@ -4921,7 +4909,7 @@
       "rubro": "GASEOSAS",
       "precio": 28590,
       "descuento": 0,
-      "stock": 58,
+      "stock": 57,
       "retornable": null
     },
     {
@@ -4933,7 +4921,7 @@
       "rubro": "GASEOSAS",
       "precio": 28590,
       "descuento": 0,
-      "stock": 31,
+      "stock": 29,
       "retornable": null
     },
     {
@@ -4957,7 +4945,7 @@
       "rubro": "ENERGIZANTES",
       "precio": 18780,
       "descuento": 0,
-      "stock": 183,
+      "stock": 181,
       "retornable": null
     },
     {
@@ -5053,7 +5041,7 @@
       "rubro": "PAPELERA",
       "precio": 23063.136,
       "descuento": 0,
-      "stock": 29,
+      "stock": 26,
       "retornable": null
     },
     {
@@ -5065,7 +5053,7 @@
       "rubro": "PAPELERA",
       "precio": 25526.029,
       "descuento": 0,
-      "stock": 76,
+      "stock": 75,
       "retornable": null
     },
     {
@@ -5485,7 +5473,7 @@
       "rubro": "PAPELERA",
       "precio": 54441.603,
       "descuento": 0,
-      "stock": 44,
+      "stock": 38,
       "retornable": null
     },
     {
@@ -5497,7 +5485,7 @@
       "rubro": "PAPELERA",
       "precio": 21454.401,
       "descuento": 0,
-      "stock": 133,
+      "stock": 130,
       "retornable": null
     },
     {
@@ -5737,7 +5725,7 @@
       "rubro": "GASEOSAS",
       "precio": 31360,
       "descuento": 0,
-      "stock": 28,
+      "stock": 27,
       "retornable": {
         "idEnvase": 11071,
         "cantEnvases": 8
@@ -6064,7 +6052,7 @@
       "rubro": "LIMPIEZA",
       "precio": 21270,
       "descuento": 0,
-      "stock": 15,
+      "stock": 14,
       "retornable": null
     },
     {
@@ -6316,7 +6304,7 @@
       "rubro": "INSECTICIDA",
       "precio": 61979.999,
       "descuento": 0,
-      "stock": 10,
+      "stock": 7,
       "retornable": null
     },
     {
@@ -6616,7 +6604,7 @@
       "rubro": "INSECTICIDA",
       "precio": 119880.21,
       "descuento": 10.33,
-      "stock": 24,
+      "stock": 23,
       "retornable": null
     },
     {
@@ -6688,7 +6676,7 @@
       "rubro": "LIMPIEZA",
       "precio": 47490.333,
       "descuento": 0,
-      "stock": 5,
+      "stock": 4,
       "retornable": null
     },
     {
@@ -6808,7 +6796,7 @@
       "rubro": "LIMPIEZA",
       "precio": 58153.972,
       "descuento": 0,
-      "stock": 20,
+      "stock": 17,
       "retornable": null
     },
     {
@@ -6844,7 +6832,7 @@
       "rubro": "ENERGIZANTES",
       "precio": 32681.435,
       "descuento": 0,
-      "stock": 17,
+      "stock": 26,
       "retornable": null
     },
     {
@@ -7372,7 +7360,7 @@
       "rubro": "LIMPIEZA",
       "precio": 87000.483,
       "descuento": 10.843,
-      "stock": 13,
+      "stock": 12,
       "retornable": null
     },
     {
@@ -7684,7 +7672,7 @@
       "rubro": "LIMPIEZA",
       "precio": 55000.006,
       "descuento": 0,
-      "stock": 35,
+      "stock": 32,
       "retornable": null
     },
     {
@@ -7816,7 +7804,7 @@
       "rubro": "LIMPIEZA",
       "precio": 70824.325,
       "descuento": 0,
-      "stock": 104,
+      "stock": 103,
       "retornable": null
     },
     {
@@ -8992,7 +8980,7 @@
       "rubro": "DESODORANTES CORPORALES",
       "precio": 57960.101,
       "descuento": 17.857,
-      "stock": 8,
+      "stock": 7,
       "retornable": null
     },
     {
@@ -9208,7 +9196,7 @@
       "rubro": "CONSERVAS Y COMESTIBLES",
       "precio": 8947.006,
       "descuento": 0,
-      "stock": 11,
+      "stock": 10,
       "retornable": null
     },
     {
@@ -9268,7 +9256,7 @@
       "rubro": "AGUA SABORIZADA",
       "precio": 7793.984,
       "descuento": 0,
-      "stock": 129,
+      "stock": 128,
       "retornable": null
     },
     {
@@ -9544,7 +9532,7 @@
       "rubro": "JUGOS",
       "precio": 18114.6,
       "descuento": 0,
-      "stock": 8,
+      "stock": 11,
       "retornable": null
     },
     {
@@ -10000,7 +9988,7 @@
       "rubro": "HIGIENE PERSONAL",
       "precio": 72139.002,
       "descuento": 0,
-      "stock": 7,
+      "stock": 6,
       "retornable": null
     },
     {
@@ -11428,7 +11416,7 @@
       "rubro": "CUIDADO FEMENINO",
       "precio": 31250,
       "descuento": 0,
-      "stock": 21,
+      "stock": 18,
       "retornable": null
     },
     {
@@ -11488,7 +11476,7 @@
       "rubro": "CUIDADO FEMENINO",
       "precio": 44600,
       "descuento": 0,
-      "stock": 13,
+      "stock": 10,
       "retornable": null
     },
     {
@@ -11536,7 +11524,7 @@
       "rubro": "CUIDADO FEMENINO",
       "precio": 75038.906,
       "descuento": 0,
-      "stock": 9,
+      "stock": 6,
       "retornable": null
     },
     {
@@ -11668,7 +11656,7 @@
       "rubro": "GALLETAS",
       "precio": 28320.002,
       "descuento": 0,
-      "stock": 26,
+      "stock": 46,
       "retornable": null
     },
     {
@@ -12436,7 +12424,7 @@
       "rubro": "YERBAS",
       "precio": 21541.245,
       "descuento": 0,
-      "stock": 37,
+      "stock": 36,
       "retornable": null
     },
     {
@@ -12508,7 +12496,7 @@
       "rubro": "YERBAS",
       "precio": 19536.852,
       "descuento": 0,
-      "stock": 35,
+      "stock": 32,
       "retornable": null
     },
     {
@@ -12604,7 +12592,7 @@
       "rubro": "YERBAS",
       "precio": 21280.715,
       "descuento": 0,
-      "stock": 37,
+      "stock": 38,
       "retornable": null
     },
     {
@@ -12784,7 +12772,7 @@
       "rubro": "PRODUCTOS NAVIDEÑOS",
       "precio": 64665.365,
       "descuento": 0,
-      "stock": 14,
+      "stock": 11,
       "retornable": null
     },
     {
@@ -12976,7 +12964,7 @@
       "rubro": "PRODUCTOS NAVIDEÑOS",
       "precio": 93576.003,
       "descuento": 0,
-      "stock": 17,
+      "stock": 14,
       "retornable": null
     },
     {
@@ -13168,7 +13156,7 @@
       "rubro": "SNACKS SALUDABLES",
       "precio": 81993.6,
       "descuento": 0,
-      "stock": 8,
+      "stock": 5,
       "retornable": null
     },
     {
@@ -13771,7 +13759,7 @@
       "rubro": "GALLETAS",
       "precio": 28980.008,
       "descuento": 0,
-      "stock": 4,
+      "stock": 2,
       "retornable": null
     },
     {
@@ -13867,7 +13855,7 @@
       "rubro": "GALLETAS",
       "precio": 50790.96,
       "descuento": 0,
-      "stock": 6,
+      "stock": 5,
       "retornable": null
     },
     {
@@ -15775,7 +15763,7 @@
       "rubro": "VINOS",
       "precio": 27324.002,
       "descuento": 0,
-      "stock": 13,
+      "stock": 12,
       "retornable": null
     },
     {
@@ -17011,7 +16999,7 @@
       "rubro": "CAFE",
       "precio": 46599.944,
       "descuento": 0,
-      "stock": 6,
+      "stock": 12,
       "retornable": null
     },
     {
@@ -17035,7 +17023,7 @@
       "rubro": "CACAOS",
       "precio": 24411.835,
       "descuento": 0,
-      "stock": 4,
+      "stock": 12,
       "retornable": null
     },
     {
@@ -17287,7 +17275,7 @@
       "rubro": "TE",
       "precio": 11078.639,
       "descuento": 0,
-      "stock": 9,
+      "stock": 8,
       "retornable": null
     },
     {
@@ -17731,7 +17719,7 @@
       "rubro": "SOPAS",
       "precio": 15318.261,
       "descuento": 0,
-      "stock": 10,
+      "stock": 7,
       "retornable": null
     },
     {
@@ -17791,7 +17779,7 @@
       "rubro": "GALLETAS",
       "precio": 105980.028,
       "descuento": 0,
-      "stock": 18,
+      "stock": 15,
       "retornable": null
     },
     {
@@ -17803,7 +17791,7 @@
       "rubro": "GALLETAS",
       "precio": 70560.001,
       "descuento": 0,
-      "stock": 13,
+      "stock": 10,
       "retornable": null
     },
     {
@@ -19615,7 +19603,7 @@
       "rubro": "HIGIENE PERSONAL",
       "precio": 99072.028,
       "descuento": 4,
-      "stock": 28,
+      "stock": 25,
       "retornable": null
     },
     {
@@ -19747,7 +19735,7 @@
       "rubro": "BEBIDAS BLANCAS Y LICORES",
       "precio": 62338.265,
       "descuento": 0,
-      "stock": 5,
+      "stock": 3,
       "retornable": null
     },
     {
@@ -19759,7 +19747,7 @@
       "rubro": "BEBIDAS BLANCAS Y LICORES",
       "precio": 62338.265,
       "descuento": 0,
-      "stock": 5,
+      "stock": 9,
       "retornable": null
     },
     {
@@ -20131,7 +20119,7 @@
       "rubro": "GALLETAS",
       "precio": 67015.85,
       "descuento": 0,
-      "stock": 13,
+      "stock": 7,
       "retornable": null
     },
     {
@@ -20251,7 +20239,7 @@
       "rubro": "VINOS",
       "precio": 66084.443,
       "descuento": 0,
-      "stock": 6,
+      "stock": 5,
       "retornable": null
     },
     {
@@ -20911,7 +20899,7 @@
       "rubro": "CONSERVAS Y COMESTIBLES",
       "precio": 12325.811,
       "descuento": 0,
-      "stock": 62,
+      "stock": 59,
       "retornable": null
     },
     {
@@ -21055,7 +21043,7 @@
       "rubro": "CONSERVAS Y COMESTIBLES",
       "precio": 47668.2,
       "descuento": 0,
-      "stock": 24,
+      "stock": 21,
       "retornable": null
     },
     {
@@ -21067,7 +21055,7 @@
       "rubro": "GALLETAS",
       "precio": 37246.704,
       "descuento": 0,
-      "stock": 17,
+      "stock": 14,
       "retornable": null
     },
     {
@@ -21619,7 +21607,7 @@
       "rubro": "HIGIENE BUCAL",
       "precio": 32939.999,
       "descuento": 0,
-      "stock": 7,
+      "stock": 6,
       "retornable": null
     },
     {
@@ -21667,7 +21655,7 @@
       "rubro": "HIGIENE BUCAL",
       "precio": 215928.001,
       "descuento": 0,
-      "stock": 16,
+      "stock": 15,
       "retornable": null
     },
     {
@@ -22483,7 +22471,7 @@
       "rubro": "GALLETAS",
       "precio": 17833.359,
       "descuento": 0,
-      "stock": 11,
+      "stock": 8,
       "retornable": null
     },
     {
@@ -23719,7 +23707,7 @@
       "rubro": "JABONES Y SUAVIZANTES",
       "precio": 51321.351,
       "descuento": 0,
-      "stock": 2,
+      "stock": 18,
       "retornable": null
     },
     {
@@ -23923,7 +23911,7 @@
       "rubro": "LAVAVAJILLAS",
       "precio": 43184.997,
       "descuento": 0,
-      "stock": 4,
+      "stock": 21,
       "retornable": null
     },
     {
@@ -25555,7 +25543,7 @@
       "rubro": "BEBIDAS BLANCAS Y LICORES",
       "precio": 51767.442,
       "descuento": 0,
-      "stock": 6,
+      "stock": 5,
       "retornable": null
     },
     {
@@ -25579,7 +25567,7 @@
       "rubro": "BEBIDAS BLANCAS Y LICORES",
       "precio": 51767.442,
       "descuento": 0,
-      "stock": 3,
+      "stock": 1,
       "retornable": null
     },
     {
@@ -25687,7 +25675,7 @@
       "rubro": "FERNET Y APERITIVOS",
       "precio": 151919.999,
       "descuento": 0,
-      "stock": 29,
+      "stock": 28,
       "retornable": null
     },
     {
@@ -25699,7 +25687,7 @@
       "rubro": "FERNET Y APERITIVOS",
       "precio": 78340.971,
       "descuento": 20,
-      "stock": 6,
+      "stock": 5,
       "retornable": null
     },
     {
@@ -25951,7 +25939,7 @@
       "rubro": "FERNET Y APERITIVOS",
       "precio": 58070.161,
       "descuento": 0,
-      "stock": 60,
+      "stock": 59,
       "retornable": null
     },
     {
@@ -28291,7 +28279,7 @@
       "rubro": "BEBIDAS BLANCAS Y LICORES",
       "precio": 111708.48,
       "descuento": 0,
-      "stock": 16,
+      "stock": 15,
       "retornable": null
     },
     {
@@ -29575,7 +29563,7 @@
       "rubro": "BEBIDAS BLANCAS Y LICORES",
       "precio": 64599.906,
       "descuento": 0,
-      "stock": 12,
+      "stock": 9,
       "retornable": null
     },
     {
@@ -29791,7 +29779,7 @@
       "rubro": "BEBIDAS BLANCAS Y LICORES",
       "precio": 112146.91,
       "descuento": 0,
-      "stock": 5,
+      "stock": 4,
       "retornable": null
     },
     {
@@ -29875,7 +29863,7 @@
       "rubro": "GALLETAS",
       "precio": 52700.001,
       "descuento": 0,
-      "stock": 15,
+      "stock": 31,
       "retornable": null
     },
     {
@@ -31699,7 +31687,7 @@
       "rubro": "BAZAR",
       "precio": 15923.6,
       "descuento": 0,
-      "stock": 5,
+      "stock": 4,
       "retornable": null
     },
     {
@@ -31831,7 +31819,7 @@
       "rubro": "SNACKS SALUDABLES",
       "precio": 25440,
       "descuento": 0,
-      "stock": 17,
+      "stock": 16,
       "retornable": null
     },
     {
@@ -32092,7 +32080,7 @@
       "rubro": "CERVEZAS",
       "precio": 53280,
       "descuento": 0,
-      "stock": 40,
+      "stock": 34,
       "retornable": null
     },
     {
@@ -32104,7 +32092,7 @@
       "rubro": "CERVEZAS",
       "precio": 39120.001,
       "descuento": 0,
-      "stock": 125,
+      "stock": 124,
       "retornable": null
     },
     {
@@ -32281,7 +32269,7 @@
       "rubro": "CERVEZAS",
       "precio": 57600.005,
       "descuento": 0,
-      "stock": 12,
+      "stock": 6,
       "retornable": null
     },
     {
@@ -32353,7 +32341,7 @@
       "rubro": "CERVEZAS",
       "precio": 55176,
       "descuento": 0,
-      "stock": 18,
+      "stock": 12,
       "retornable": null
     },
     {
@@ -32665,7 +32653,7 @@
       "rubro": "INSECTICIDA",
       "precio": 117004.004,
       "descuento": 0,
-      "stock": 9,
+      "stock": 8,
       "retornable": null
     },
     {
@@ -32737,7 +32725,7 @@
       "rubro": "CONSERVAS Y COMESTIBLES",
       "precio": 10663.031,
       "descuento": 0,
-      "stock": 177,
+      "stock": 174,
       "retornable": null
     },
     {
@@ -32749,7 +32737,7 @@
       "rubro": "ENERGIZANTES",
       "precio": 58560,
       "descuento": 20,
-      "stock": 37,
+      "stock": 48,
       "retornable": null
     },
     {
@@ -32773,7 +32761,7 @@
       "rubro": "CERVEZAS",
       "precio": 44412.9,
       "descuento": 5,
-      "stock": 171,
+      "stock": 186,
       "retornable": null
     },
     {
@@ -32848,7 +32836,7 @@
       "rubro": "CERVEZAS",
       "precio": 31008.002,
       "descuento": 24,
-      "stock": 27,
+      "stock": 21,
       "retornable": null
     },
     {
@@ -32896,7 +32884,7 @@
       "rubro": "CERVEZAS",
       "precio": 74400,
       "descuento": 0,
-      "stock": 62,
+      "stock": 49,
       "retornable": null
     },
     {
@@ -33304,7 +33292,7 @@
       "rubro": "GALLETAS",
       "precio": 39504.08,
       "descuento": 0,
-      "stock": 15,
+      "stock": 12,
       "retornable": null
     },
     {
@@ -33760,7 +33748,7 @@
       "rubro": "LIMPIEZA",
       "precio": 65000,
       "descuento": 0,
-      "stock": 104,
+      "stock": 101,
       "retornable": null
     },
     {
@@ -33856,7 +33844,7 @@
       "rubro": "GALLETAS",
       "precio": 28980,
       "descuento": 0,
-      "stock": 4,
+      "stock": 3,
       "retornable": null
     },
     {
@@ -34076,6 +34064,18 @@
       "retornable": null
     },
     {
+      "id": 4250,
+      "nombre": "FLIA FREZZI CORBEU 6*750CC",
+      "unidadesBulto": 6,
+      "codBarra": "",
+      "familia": "VINOS",
+      "rubro": "VINOS",
+      "precio": 39000,
+      "descuento": 0,
+      "stock": 16,
+      "retornable": null
+    },
+    {
       "id": 4476,
       "nombre": "SAPO D/O POZO MB/BC 6*750CC",
       "unidadesBulto": 6,
@@ -34276,7 +34276,7 @@
       "rubro": "LIMPIEZA",
       "precio": 13693.621,
       "descuento": 0,
-      "stock": 14,
+      "stock": 12,
       "retornable": null
     },
     {
@@ -36656,6 +36656,30 @@
       "retornable": null
     },
     {
+      "id": 4251,
+      "nombre": "FLIA FREZZI TORRONTES 6*750 CC",
+      "unidadesBulto": 6,
+      "codBarra": "",
+      "familia": "VINOS",
+      "rubro": "VINOS",
+      "precio": 39000,
+      "descuento": 0,
+      "stock": 4,
+      "retornable": null
+    },
+    {
+      "id": 4252,
+      "nombre": "ACEITE OLIVA EXTRA VIRGEN FREZZI 6*500CC",
+      "unidadesBulto": 6,
+      "codBarra": "",
+      "familia": "ACEITES",
+      "rubro": "ACEITES",
+      "precio": 71399.999,
+      "descuento": 0,
+      "stock": 2,
+      "retornable": null
+    },
+    {
       "id": 5082,
       "nombre": "MI CHANCES CHENIN TTES 6*750CC",
       "unidadesBulto": 6,
@@ -36665,6 +36689,30 @@
       "precio": 32524.229,
       "descuento": 0,
       "stock": 4,
+      "retornable": null
+    },
+    {
+      "id": 5265,
+      "nombre": "LOS CARDOS RED BLEND 6*750CC",
+      "unidadesBulto": 6,
+      "codBarra": "",
+      "familia": "VINOS",
+      "rubro": "VINOS",
+      "precio": 35940.001,
+      "descuento": 0,
+      "stock": 2,
+      "retornable": null
+    },
+    {
+      "id": 5272,
+      "nombre": "DOÑA PAULA ROSE/MBC 6*750CC",
+      "unidadesBulto": 6,
+      "codBarra": "",
+      "familia": "VINOS",
+      "rubro": "VINOS",
+      "precio": 42600.001,
+      "descuento": 0,
+      "stock": 1,
       "retornable": null
     },
     {
