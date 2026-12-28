@@ -240,6 +240,39 @@ function request(options, body = null) {
   });
 }
 
+// Si Chess responde sin datos, deja en el log qué contestó (código HTTP y el comienzo de la respuesta)
+function avisarVacio(nombre, res) {
+  console.warn(`⚠️ ${nombre}: respuesta vacía. HTTP ${res.status}. Chess contestó: ${JSON.stringify(res.body).substring(0, 300)}`);
+}
+
+// Solo se usa cuando HOY no vienen precios: prueba con fechas anteriores para ver hasta cuándo hubo
+// precios vigentes en la Lista 3 (si hay precios en una fecha vieja, el problema es la vigencia de la lista)
+async function diagnosticarPrecios(sessionId) {
+  for (const dias of [1, 3, 7, 14, 30]) {
+    const fecha = new Date(Date.now() - dias * 86400000).toISOString().slice(0, 10);
+    try {
+      const res = await request({
+        hostname: BASE,
+        path: `/AR965/web/api/chess/v1/listaPrecios/?Lista=3&Fecha=${fecha}`,
+        method: 'GET',
+        headers: { 'Accept': 'application/json', 'Cookie': sessionId }
+      });
+      const filas = res.body?.dsListaPreciosApi?.eListaPrecios || [];
+      let detalle = '';
+      if (filas.length > 0) {
+        const kHasta = Object.keys(filas[0]).find(k => /vig.*hasta|hasta.*vig/i.test(k));
+        if (kHasta) {
+          const valores = filas.map(p => p[kHasta]).filter(Boolean).sort();
+          detalle = ` | ${kHasta}: de ${valores[0]} a ${valores[valores.length - 1]}`;
+        }
+      }
+      console.log(`🔎 Lista 3 al ${fecha}: ${filas.length} filas${detalle}`);
+    } catch (e) {
+      console.log(`🔎 Lista 3 al ${fecha}: error (${e.message.substring(0, 100)})`);
+    }
+  }
+}
+
 async function login() {
   const body = JSON.stringify({ usuario: USUARIO, password: PASSWORD });
   const res = await request({
@@ -270,7 +303,10 @@ async function getArticulos(sessionId) {
     });
 
     const articulos = res.body?.Articulos?.eArticulos || [];
-    if (articulos.length === 0) break;
+    if (articulos.length === 0) {
+      if (lote === 1) avisarVacio('Artículos', res);
+      break;
+    }
 
     todos = todos.concat(articulos);
     console.log(`  Lote ${lote}: ${articulos.length} artículos (total: ${todos.length})`);
@@ -289,6 +325,7 @@ async function getPrecios(sessionId) {
     headers: { 'Accept': 'application/json', 'Cookie': sessionId }
   });
   const precios = res.body?.dsListaPreciosApi?.eListaPrecios || [];
+  if (precios.length === 0) avisarVacio('Precios', res);
   console.log(`✅ Precios: ${precios.length}`);
   return precios;
 }
@@ -305,6 +342,7 @@ async function getStock(sessionId) {
   });
 
   const items = res.body?.dsStockFisicoApi?.dsStock || [];
+  if (items.length === 0) avisarVacio('Stock', res);
   console.log(`✅ Registros de stock: ${items.length}`);
 
   // Sumar cantBultos por idArticulo
@@ -335,6 +373,19 @@ async function main() {
     getPrecios(sessionId),
     getStock(sessionId)
   ]);
+
+  // Si hoy no vienen precios, deja en el log hasta qué fecha los hubo (para ver si es un tema de vigencia)
+  if (precios.length === 0) await diagnosticarPrecios(sessionId);
+
+  // Si Chess devuelve vacío NO se pisa productos.json: el Action falla (queda en rojo)
+  // y la web conserva el último catálogo bueno.
+  const cantStock = Object.keys(stockMap).length;
+  if (articulos.length === 0 || precios.length === 0 || cantStock === 0) {
+    throw new Error(
+      `Chess devolvió datos vacíos (artículos: ${articulos.length}, precios: ${precios.length}, stock: ${cantStock}). ` +
+      'No se actualiza productos.json.'
+    );
+  }
 
   const precioMap = {};
 const bonificacionMap = {};
@@ -380,6 +431,10 @@ rubro: corregirRubro(getAgrupacion(a.eAgrupaciones, 'RUBROS')),
 
   console.log(`✅ Productos con precio y stock: ${productos.length}`);
 
+  if (productos.length === 0) {
+    throw new Error('0 productos con precio y stock. No se actualiza productos.json.');
+  }
+
   const output = {
     ultima_actualizacion: new Date().toISOString(),
     total: productos.length,
@@ -397,4 +452,3 @@ main().catch(err => {
   console.error('❌ Error:', err.message);
   process.exit(1);
 });
-
