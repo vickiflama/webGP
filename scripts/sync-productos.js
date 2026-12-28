@@ -245,31 +245,23 @@ function avisarVacio(nombre, res) {
   console.warn(`⚠️ ${nombre}: respuesta vacía. HTTP ${res.status}. Chess contestó: ${JSON.stringify(res.body).substring(0, 300)}`);
 }
 
-// Solo se usa cuando HOY no vienen precios: prueba con fechas anteriores para ver hasta cuándo hubo
-// precios vigentes en la Lista 3 (si hay precios en una fecha vieja, el problema es la vigencia de la lista)
-async function diagnosticarPrecios(sessionId) {
-  for (const dias of [1, 3, 7, 14, 30]) {
-    const fecha = new Date(Date.now() - dias * 86400000).toISOString().slice(0, 10);
-    try {
-      const res = await request({
-        hostname: BASE,
-        path: `/AR965/web/api/chess/v1/listaPrecios/?Lista=3&Fecha=${fecha}`,
-        method: 'GET',
-        headers: { 'Accept': 'application/json', 'Cookie': sessionId }
-      });
-      const filas = res.body?.dsListaPreciosApi?.eListaPrecios || [];
-      let detalle = '';
-      if (filas.length > 0) {
-        const kHasta = Object.keys(filas[0]).find(k => /vig.*hasta|hasta.*vig/i.test(k));
-        if (kHasta) {
-          const valores = filas.map(p => p[kHasta]).filter(Boolean).sort();
-          detalle = ` | ${kHasta}: de ${valores[0]} a ${valores[valores.length - 1]}`;
-        }
-      }
-      console.log(`🔎 Lista 3 al ${fecha}: ${filas.length} filas${detalle}`);
-    } catch (e) {
-      console.log(`🔎 Lista 3 al ${fecha}: error (${e.message.substring(0, 100)})`);
+// Chess a veces contesta "Hay una consulta en curso" (HTTP 429). En ese caso se espera y se vuelve a
+// intentar (cada vez se espera más). Si sigue ocupado, se corta: el Action queda en rojo
+// y no se toca productos.json.
+const ESPERAS_SEGUNDOS = [2, 5, 10, 15, 20, 30, 30, 30, 30, 30, 30, 30, 30];
+
+async function pedir(nombre, options) {
+  for (let intento = 0; ; intento++) {
+    const res = await request(options);
+    if (res.status !== 429) return res;
+
+    const detalle = JSON.stringify(res.body).substring(0, 200);
+    if (intento >= ESPERAS_SEGUNDOS.length) {
+      throw new Error(`${nombre}: Chess siguió ocupado (HTTP 429) después de ${intento + 1} intentos. ${detalle}`);
     }
+    const segundos = ESPERAS_SEGUNDOS[intento];
+    console.warn(`⏳ ${nombre}: Chess está ocupado (HTTP 429). Espero ${segundos}s y reintento (${intento + 1}/${ESPERAS_SEGUNDOS.length}). ${detalle}`);
+    await new Promise(resolve => setTimeout(resolve, segundos * 1000));
   }
 }
 
@@ -295,7 +287,7 @@ async function getArticulos(sessionId) {
   let lote = 1;
 
   while (true) {
-    const res = await request({
+    const res = await pedir(`Artículos (lote ${lote})`, {
       hostname: BASE,
       path: `/AR965/web/api/chess/v1/articulos/?nroLote=${lote}`,
       method: 'GET',
@@ -304,7 +296,8 @@ async function getArticulos(sessionId) {
 
     const articulos = res.body?.Articulos?.eArticulos || [];
     if (articulos.length === 0) {
-      if (lote === 1) avisarVacio('Artículos', res);
+      // Lo normal es que el último lote venga vacío con HTTP 200; cualquier otra cosa queda anotada en el log
+      if (lote === 1 || res.status !== 200) avisarVacio(`Artículos (lote ${lote})`, res);
       break;
     }
 
@@ -318,7 +311,7 @@ async function getArticulos(sessionId) {
 }
 
 async function getPrecios(sessionId) {
-  const res = await request({
+  const res = await pedir('Precios', {
     hostname: BASE,
     path: '/AR965/web/api/chess/v1/listaPrecios/?Lista=3',
     method: 'GET',
@@ -334,7 +327,7 @@ async function getStock(sessionId) {
   const hoy = new Date();
   const fecha = `${String(hoy.getDate()).padStart(2, '0')}/${String(hoy.getMonth() + 1).padStart(2, '0')}/${hoy.getFullYear()}`;
 
-  const res = await request({
+  const res = await pedir('Stock', {
     hostname: BASE,
     path: `/AR965/web/api/chess/v1/stock/?idDeposito=${ID_DEPOSITO}&frescura=true&fechaStock=${encodeURIComponent(fecha)}`,
     method: 'GET',
@@ -368,14 +361,10 @@ async function main() {
 
   const sessionId = await login();
 
-  const [articulos, precios, stockMap] = await Promise.all([
-    getArticulos(sessionId),
-    getPrecios(sessionId),
-    getStock(sessionId)
-  ]);
-
-  // Si hoy no vienen precios, deja en el log hasta qué fecha los hubo (para ver si es un tema de vigencia)
-  if (precios.length === 0) await diagnosticarPrecios(sessionId);
+  // Una consulta por vez, esperando que termine la anterior (Chess rechaza las que llegan mientras hay otra en curso)
+  const stockMap = await getStock(sessionId);
+  const precios = await getPrecios(sessionId);
+  const articulos = await getArticulos(sessionId);
 
   // Si Chess devuelve vacío NO se pisa productos.json: el Action falla (queda en rojo)
   // y la web conserva el último catálogo bueno.
@@ -433,6 +422,19 @@ rubro: corregirRubro(getAgrupacion(a.eAgrupaciones, 'RUBROS')),
 
   if (productos.length === 0) {
     throw new Error('0 productos con precio y stock. No se actualiza productos.json.');
+  }
+
+  // Si el catálogo nuevo trae menos de la mitad de productos que el anterior, algo falló a mitad de camino:
+  // no se pisa productos.json (el Action queda en rojo y la web conserva el catálogo anterior).
+  let totalAnterior = 0;
+  try {
+    totalAnterior = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'productos.json'), 'utf8')).total || 0;
+  } catch (e) { /* no hay catálogo anterior: se sigue */ }
+  if (totalAnterior > 0 && productos.length < totalAnterior * 0.5) {
+    throw new Error(
+      `El catálogo nuevo tiene ${productos.length} productos y el anterior ${totalAnterior}: parece incompleto. ` +
+      'No se actualiza productos.json.'
+    );
   }
 
   const output = {
