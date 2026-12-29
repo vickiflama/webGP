@@ -523,3 +523,156 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ======================== FORMAS DE COMPRA Y DESCUENTOS (reglas-venta.js) ======================== */
+
+/* Cartel del día */
+.banner-dia {
+  background: #1A3D6B;
+  color: #fff;
+  border-radius: 12px;
+  padding: 13px 18px;
+  margin: 14px 20px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.banner-dia:empty {
+  display: none;
+}
+
+.banner-dia .b10 {
+  background: #fe6902;
+  color: #fff;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.banner-dia .resto {
+  opacity: .9;
+  font-size: 12px;
+}
+
+/* Tarjeta de producto con formas de compra */
+.producto-card.rv-card {
+  height: auto;
+  min-height: 372px;
+  padding-bottom: 12px;
+}
+
+.rv-card .producto-precio {
+  text-align: center;
+  line-height: 1.15;
+}
+
+.rv-card .producto-precio .precio-lista {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #999;
+}
+
+.rv-card .badge-oferta {
+  top: -10px;
+  right: -10px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.05;
+  flex-direction: column;
+  z-index: 2;
+}
+
+.modo-venta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0;
+  padding: 0 8px;
+}
+
+.modo-btn {
+  font-family: var(--font);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border: 1.5px solid #1A3D6B;
+  border-radius: 30px;
+  color: #1A3D6B;
+  background: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.modo-btn em {
+  font-style: normal;
+  font-weight: 800;
+  color: #fe6902;
+}
+
+.modo-btn.activo {
+  background: #1A3D6B;
+  color: #fff;
+}
+
+.modo-btn.activo em {
+  color: #ffb27a;
+}
+
+.nota-pie {
+  font-size: 10.5px;
+  color: #888;
+  margin: 6px 0 4px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cantidad-wrap button.dis {
+  opacity: .35;
+}
+
+/* Slider de "más vendidos" del inicio */
+.mv-card.rv-card {
+  height: auto;
+  min-height: 330px;
+}
+
+.mv-sub {
+  font-size: 11px;
+  color: #888;
+  margin: 0;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .banner-dia {
+    margin: 10px 12px 0;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .producto-card.rv-card {
+    min-height: 0;
+  }
+
+  .modo-btn {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+}
+
+/* en pantallas chicas el globito va adentro de la tarjeta (si no, se sale de la pantalla) */
+@media (max-width: 900px) {
+  .rv-card .badge-oferta {
+    top: 6px;
+    right: 6px;
+    width: 46px;
+    height: 46px;
+    font-size: 11px;
+  }
+}

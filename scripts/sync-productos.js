@@ -185,6 +185,7 @@ const RETORNABLES = {
   17518: { idEnvase: 2776, cantEnvases: 12 },
   7017:  { idEnvase: 2776, cantEnvases: 12 },
   7038:  { idEnvase: 2776, cantEnvases: 12 },
+  7026:  { idEnvase: 2776, cantEnvases: 12 },   // QUILMES CLASICA 12*1000 RET
   // Cerveza 340cc → envase 2781, 24 unidades
   7029:  { idEnvase: 2781, cantEnvases: 24 },
   21680: { idEnvase: 2781, cantEnvases: 24 },
@@ -196,6 +197,7 @@ const RETORNABLES = {
   // Gaseosa 1.5L → envase 11071, 8 unidades
   1243:  { idEnvase: 11071, cantEnvases: 8 },
   1214:  { idEnvase: 11071, cantEnvases: 8 },
+  1241:  { idEnvase: 11071, cantEnvases: 8 },   // FANTA RET 8*1500
   // Gaseosa 2L → envase 11071, 8 unidades
   1105:  { idEnvase: 11071, cantEnvases: 8 },
   // Gaseosa 2.5L → envase 11071, 8 unidades

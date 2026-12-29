@@ -286,8 +286,8 @@ function actualizarPanelCarrito() {
     item.className = "carrito-item";
     item.innerHTML = `
       <div class="carrito-item-nombre">${producto.nombre}</div>
-      <span class="carrito-item-cantidad">${producto.cantidad} U.</span>
-      <span class="carrito-item-precio">$${(producto.precio * producto.cantidad).toLocaleString("es-AR")}</span>
+      <span class="carrito-item-cantidad">x${producto.cantidad}</span>
+      <span class="carrito-item-precio">${formatoPlata(producto.precio * producto.cantidad)}</span>
       <button class="carrito-item-eliminar" onclick="eliminarDelCarritoIndex(${index})">
         <i class="fa-solid fa-circle-xmark"></i>
       </button>
@@ -295,7 +295,12 @@ function actualizarPanelCarrito() {
     itemsEl.appendChild(item);
   });
 
-  if (subtotalEl) subtotalEl.textContent = `SUBTOTAL: $${subtotal.toLocaleString("es-AR")}`;
+  if (subtotalEl) subtotalEl.textContent = `SUBTOTAL: ${formatoPlata(subtotal)}`;
+}
+
+// Precio con centavos: $12.840,00
+function formatoPlata(n) {
+  return "$" + Number(n).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function eliminarDelCarritoIndex(index) {
@@ -308,39 +313,7 @@ function eliminarDelCarritoIndex(index) {
   }
 }
 
-function cambiarCantidad(btn, cambio) {
-  const wrap = btn.parentElement;
-  const span = wrap.querySelector("span");
-  let cantidad = parseInt(span.textContent);
-  cantidad += cambio;
-  if (cantidad < 1) cantidad = 1;
-  span.textContent = cantidad;
-}
-
-function agregarAlCarrito(nombre, precio, btn) {
-  const wrap = btn.closest(".mv-acciones, .producto-acciones")?.querySelector(".cantidad-wrap span");
-  const cantidad = wrap ? parseInt(wrap.textContent) : 1;
-
-  const existe = carritoIndex.find((p) => p.nombre === nombre);
-  if (existe) {
-    existe.cantidad += cantidad;
-  } else {
-    carritoIndex.push({ nombre, precio, cantidad });
-  }
-
-  localStorage.setItem("carritoGP", JSON.stringify(carritoIndex));
-  actualizarPanelCarrito();
-
-  const panel = document.getElementById("carrito-panel");
-  if (panel) panel.classList.add("activo");
-
-  btn.textContent = "✓ Agregado";
-  btn.style.background = "#3DB549";
-  setTimeout(() => {
-    btn.textContent = "COMPRAR";
-    btn.style.background = "";
-  }, 1500);
-}
+// (Agregar al carrito y cambiar cantidades de las tarjetas lo maneja reglas-venta.js)
 
 // ==================== SLIDER DESDE JSON ====================
 async function cargarSliderMasVendidos() {
@@ -353,26 +326,8 @@ async function cargarSliderMasVendidos() {
     const data = await res.json();
     const productos = data.productos.slice(0, 12);
 
-        slider.innerHTML = productos.map(p => `
-      <div class="mv-card">
-        <img src="https://webgp-imagenes-worker.vickiflama1.workers.dev/${p.id}.png"
-             onerror="this.onerror=null;this.src='https://placehold.co/180x180/f5f5f5/fe6902?text=${encodeURIComponent(p.rubro || 'GP')}'"
-             alt="${p.nombre}" class="mv-img">
-        <p class="mv-nombre">${p.nombre}</p>
-        <p class="mv-precio">${p.precio.toLocaleString('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 2 })}</p>
-        <div class="mv-acciones">
-          <div class="cantidad-wrap">
-            <button onclick="cambiarCantidad(this, -1)">−</button>
-            <span>1</span>
-            <button onclick="cambiarCantidad(this, 1)">+</button>
-          </div>
-          <button class="btn-comprar"
-  data-nombre="${p.nombre.replace(/"/g, '&quot;').replace(/'/g, '&#39;')}"
-  data-precio="${p.precio}"
-  onclick="agregarAlCarrito(this.dataset.nombre, parseFloat(this.dataset.precio), this)">COMPRAR</button>
-        </div>
-      </div>
-    `).join('');
+    if (!window.ReglasVenta) return;
+    slider.innerHTML = productos.map(p => ReglasVenta.htmlCard(p, { variante: 'mini' })).join('');
   } catch (err) {
     console.error('Error cargando slider:', err);
   }
@@ -522,6 +477,4 @@ window.cargarLocalidades = cargarLocalidades;
 window.cargarProvincias = cargarProvincias;
 window.validarFormulario = validarFormulario;
 window.moverSliderProductos = moverSliderProductos;
-window.agregarAlCarrito = agregarAlCarrito;
-window.cambiarCantidad = cambiarCantidad;
 window.eliminarDelCarritoIndex = eliminarDelCarritoIndex;

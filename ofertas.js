@@ -42,29 +42,7 @@ function renderizarProductos(lista) {
   const fin = inicio + PRODUCTOS_POR_PAGINA;
   const visibles = lista.slice(inicio, fin);
 
-grid.innerHTML = visibles.map(p => `
-    <div class="producto-card" data-familia="${p.rubro}">
-      ${p.descuento > 0 ? `<div class="badge-oferta">${Math.round(p.descuento)}%<br>OFF</div>` : ''}
-      <img src="https://webgp-imagenes-worker.vickiflama1.workers.dev/${p.id}.png"
-     onerror="this.onerror=null; this.src='https://placehold.co/180x180/f5f5f5/fe6902?text=${encodeURIComponent(p.rubro || 'GP')}'"
-     alt="${p.nombre}" class="producto-img">
-      <p class="producto-nombre">${p.nombre}</p>
-      <p class="producto-precio">${formatearPrecio(p.precio)}</p>
-      <p class="producto-bulto">Bulto x ${p.unidadesBulto} u.</p>
-      <div class="producto-acciones">
-        <div class="cantidad-wrap">
-          <button onclick="cambiarCantidad(this, -1)">−</button>
-          <span>1</span>
-          <button onclick="cambiarCantidad(this, 1)">+</button>
-        </div>
-        <button class="btn-comprar"
-          data-nombre="${p.nombre.replace(/"/g, '&quot;')}"
-          data-precio="${p.precio}"
-           data-id="${p.id}"
-          onclick="agregarAlCarrito(this)">COMPRAR</button>
-      </div>
-    </div>
-  `).join('');
+grid.innerHTML = visibles.map(p => ReglasVenta.htmlCard(p)).join('');
 
   renderizarPaginacion(totalPaginas);
 
@@ -186,8 +164,12 @@ function aplicarFiltros() {
   if (textoBusqueda) {
     resultado = resultado.filter(p => p.nombre.toLowerCase().includes(textoBusqueda));
   }
-  if (ordenSeleccionado === 'menor') resultado.sort((a, b) => a.precio - b.precio);
-  if (ordenSeleccionado === 'mayor') resultado.sort((a, b) => b.precio - a.precio);
+  if (ordenSeleccionado === 'menor' || ordenSeleccionado === 'mayor') {
+    // Se ordena por el precio que se ve en la tarjeta (unidad, sixpack o caja según el producto)
+    const precios = new Map(resultado.map(p => [p, ReglasVenta.precioBase(p)]));
+    const signo = ordenSeleccionado === 'menor' ? 1 : -1;
+    resultado.sort((a, b) => signo * (precios.get(a) - precios.get(b)));
+  }
 
   productosFiltrados = resultado;
   paginaActual = 1;
@@ -202,43 +184,7 @@ function toggleFiltro(nombre) {
   icon.textContent = opciones.classList.contains('activo') ? '−' : '+';
 }
 
-// ==================== CANTIDAD ====================
-function cambiarCantidad(btn, cambio) {
-  const wrap = btn.parentElement;
-  const span = wrap.querySelector('span');
-  let cantidad = parseInt(span.textContent);
-  cantidad = Math.max(1, cantidad + cambio);
-  span.textContent = cantidad;
-}
-
-// ==================== CARRITO ====================
-function agregarAlCarrito(btn) {
-  const nombre = btn.dataset.nombre;
-  const precio = parseFloat(btn.dataset.precio);
-  const id = parseInt(btn.dataset.id) || 0;
-  const wrap = btn
-    .closest(".mv-acciones, .producto-acciones")
-    ?.querySelector(".cantidad-wrap span");
-  const cantidad = wrap ? parseInt(wrap.textContent) : 1;
-
-  carritoIndex = JSON.parse(localStorage.getItem("carritoGP") || "[]");
-  const existe = carritoIndex.find((p) => p.nombre === nombre);
-  if (existe) {
-    existe.cantidad += cantidad;
-  } else {
-    carritoIndex.push({ id, nombre, precio, cantidad });
-  }
-
-  localStorage.setItem("carritoGP", JSON.stringify(carritoIndex));
-  actualizarPanelCarrito();
-
-  btn.textContent = "✓ Agregado";
-  btn.style.background = "#3DB549";
-  setTimeout(() => {
-    btn.textContent = "COMPRAR";
-    btn.style.background = "";
-  }, 1500);
-}
+// (La cantidad y el carrito los maneja reglas-venta.js)
 
 // ==================== LOADING ====================
 function mostrarLoadingOfertas(mostrar) {

@@ -98,6 +98,11 @@
                 El monto mínimo de compra es de <strong>$50.000</strong>. Agregá más productos para continuar.
             </div>
 
+            <div class="alerta-precios" id="alerta-precios" style="display:none">
+                <i class="fa-solid fa-tags"></i>
+                Actualizamos los precios de tu carrito según las promociones de hoy.
+            </div>
+
 
             <div class="carrito-tabla" id="carrito-tabla">
                 <div class="carrito-tabla-header">
@@ -117,6 +122,8 @@
                 </div>
             </div>
 
+
+            <p class="carrito-ahorro" id="carrito-ahorro" style="display:none"></p>
 
             <div class="carrito-total-wrap">
                 <div class="carrito-total">
@@ -486,6 +493,7 @@
         <p class="loading-texto">Cargando...</p>
     </div>
 
+    <script src="reglas-venta.js"></script>
     <script src="javascript.js"></script>
     <script src="modales.js"></script>
     <script src="carrito.js"></script>

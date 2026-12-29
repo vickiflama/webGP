@@ -3,6 +3,17 @@ let carritoData = JSON.parse(localStorage.getItem("carritoGP") || "[]");
 let pasoActual = 1;
 let diaSeleccionado = null;
 
+// Precio con centavos: $12.840,00
+function plata(n) {
+  return "$" + Number(n).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// Texto de cómo se compra una línea: "Caja (24 u.) · 5% OFF"
+function etiquetaLinea(p) {
+  if (!p.modoTexto) return "";
+  return p.modoTexto + (p.pct > 0 ? ` · ${p.pct}% OFF` : "");
+}
+
 // ==================== ALERTAS ====================
 function mostrarAlerta(idAlerta, mensaje) {
   const alerta = document.getElementById(idAlerta);
@@ -139,7 +150,8 @@ function validarPaso4() {
 
 // ==================== CARRITO ====================
 function calcularTotal() {
-  return carritoData.reduce((sum, p) => sum + p.precio * p.cantidad, 0);
+  const total = carritoData.reduce((sum, p) => sum + p.precio * p.cantidad, 0);
+  return Math.round(total * 100) / 100;
 }
 
 function renderizarCarrito() {
@@ -159,15 +171,17 @@ function renderizarCarrito() {
   carritoData.forEach((producto, index) => {
     const row = document.createElement("div");
     row.className = "carrito-row";
+    const minimo = producto.minimo || 1;
+    const modo = etiquetaLinea(producto);
     row.innerHTML = `
-            <span class="carrito-row-nombre">${producto.nombre}</span>
-            <span class="carrito-row-precio">$${producto.precio.toLocaleString("es-AR")}</span>
+            <span class="carrito-row-nombre">${producto.nombreBase || producto.nombre}${modo ? `<small class="rv-modo">${modo}${minimo > 1 ? ` · mínimo ${minimo}` : ""}</small>` : ""}</span>
+            <span class="carrito-row-precio">${plata(producto.precio)}${producto.precioLista ? `<s class="rv-lista">${plata(producto.precioLista)}</s>` : ""}</span>
             <div class="carrito-row-cantidad">
-                <button onclick="cambiarCantidadCarrito(${index}, -1)">−</button>
+                <button${producto.cantidad <= minimo && minimo > 1 ? ' class="dis"' : ""} onclick="cambiarCantidadCarrito(${index}, -1)">−</button>
                 <span>${producto.cantidad}</span>
                 <button onclick="cambiarCantidadCarrito(${index}, 1)">+</button>
             </div>
-            <span class="carrito-row-subtotal">$${(producto.precio * producto.cantidad).toLocaleString("es-AR")}</span>
+            <span class="carrito-row-subtotal">${plata(producto.precio * producto.cantidad)}</span>
             <button class="carrito-row-eliminar" onclick="eliminarProducto(${index})">
                 <i class="fa-solid fa-circle-xmark"></i>
             </button>
@@ -176,9 +190,16 @@ function renderizarCarrito() {
   });
 
   const total = calcularTotal();
-  if (totalEl) totalEl.textContent = `$${total.toLocaleString("es-AR")}`;
+  if (totalEl) totalEl.textContent = plata(total);
   if (badge)
     badge.textContent = carritoData.reduce((sum, p) => sum + p.cantidad, 0);
+
+  const ahorroEl = document.getElementById("carrito-ahorro");
+  if (ahorroEl) {
+    const ahorro = window.ReglasVenta ? ReglasVenta.ahorro(carritoData) : 0;
+    ahorroEl.textContent = ahorro > 0 ? `Ya incluye por cajas cerradas: −${plata(ahorro)}` : "";
+    ahorroEl.style.display = ahorro > 0 ? "block" : "none";
+  }
 
   const alerta = document.getElementById("alerta-minimo");
   if (alerta) {
@@ -190,9 +211,30 @@ function renderizarCarrito() {
 }
 
 function cambiarCantidadCarrito(index, cambio) {
-  carritoData[index].cantidad += cambio;
-  if (carritoData[index].cantidad < 1) carritoData[index].cantidad = 1;
+  const minimo = carritoData[index].minimo || 1;
+  carritoData[index].cantidad = Math.max(minimo, carritoData[index].cantidad + cambio);
   renderizarCarrito();
+}
+
+// Vuelve a calcular los precios con las reglas de HOY (los descuentos por caja dependen del día).
+// Devuelve cuántas líneas cambiaron de precio.
+async function actualizarPreciosCarrito(avisar) {
+  if (!window.ReglasVenta || carritoData.length === 0) return 0;
+  try {
+    const data = await cargarProductosJson();
+    const cambios = ReglasVenta.repreciar(carritoData, data.productos);
+    if (cambios > 0) {
+      renderizarCarrito();
+      if (avisar) {
+        const aviso = document.getElementById("alerta-precios");
+        if (aviso) aviso.style.display = "flex";
+      }
+    }
+    return cambios;
+  } catch (e) {
+    console.warn("No se pudieron actualizar los precios del carrito:", e);
+    return 0;
+  }
 }
 
 function eliminarProducto(index) {
@@ -290,6 +332,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   renderizarCarrito();
   generarCalendario();
+  actualizarPreciosCarrito(true);
 });
 
 // ==================== RESUMEN ====================
@@ -298,19 +341,26 @@ function armarResumen() {
   const resumenTotal = document.getElementById("resumen-total");
   const costoEnvases = calcularCostoEnvases();
 
+  const ahorro = window.ReglasVenta ? ReglasVenta.ahorro(carritoData) : 0;
+
   resumenProductos.innerHTML = carritoData.map((p) => `
     <div class="resumen-item">
-      <span>${p.nombre} x${p.cantidad}</span>
-      <span>$${(p.precio * p.cantidad).toLocaleString("es-AR")}</span>
+      <span><b>${p.nombreBase || p.nombre}</b><br><small>${etiquetaLinea(p) ? etiquetaLinea(p) + " · " : ""}x${p.cantidad}</small></span>
+      <span>${plata(p.precio * p.cantidad)}</span>
     </div>
-  `).join("") + (costoEnvases > 0 ? `
+  `).join("") + (ahorro > 0 ? `
+    <div class="resumen-item resumen-ahorro">
+      <span>Ya incluye por cajas cerradas</span>
+      <span>−${plata(ahorro)}</span>
+    </div>
+  ` : "") + (costoEnvases > 0 ? `
     <div class="resumen-item">
       <span>Envases retornables</span>
-      <span>+$${costoEnvases.toLocaleString("es-AR")}</span>
+      <span>+${plata(costoEnvases)}</span>
     </div>
   ` : "");
 
-  resumenTotal.textContent = `$${(calcularTotal() + costoEnvases).toLocaleString("es-AR")}`;
+  resumenTotal.textContent = plata(calcularTotal() + costoEnvases);
 
   const reemplazo = document.querySelector('input[name="reemplazo"]:checked');
   const textos = {
@@ -358,6 +408,14 @@ async function confirmarPedido() {
   const nombre = localStorage.getItem("usuarioNombre");
   if (!nombre) {
     window.abrirModal("modal-login-requerido");
+    return;
+  }
+
+  // Las promociones son por día: si cambió el día mientras armaba el pedido, se avisa antes de guardar.
+  const preciosCambiados = await actualizarPreciosCarrito(false);
+  if (preciosCambiados > 0) {
+    armarResumen();
+    alert("Cambió el día y con eso las promociones, así que actualizamos los precios de tu pedido. Revisá el total y confirmá de nuevo.");
     return;
   }
 
@@ -484,8 +542,8 @@ async function renderizarEnvases() {
 
     html += `
       <div class="envase-item">
-        <p class="envase-producto">${item.nombre}</p>
-        <p class="envase-info">Necesitás <strong>${cantTotal} envases</strong> (${item.cantidad} bulto${item.cantidad > 1 ? "s" : ""} × ${ret.cantEnvases})</p>
+        <p class="envase-producto">${item.nombreBase || item.nombre}</p>
+        <p class="envase-info">Necesitás <strong>${cantTotal} envases</strong> (${item.cantidad} ${item.cantidad > 1 ? "cajones" : "cajón"} × ${ret.cantEnvases})</p>
         <div class="envase-pregunta">
           <span>¿Tenés envases?</span>
           <button class="btn-envase ${state.tieneEnvases === true ? "activo" : ""}"
@@ -506,12 +564,12 @@ async function renderizarEnvases() {
             <span>de ${cantTotal}</span>
           </div>
           ${state.cantidadEnvases < cantTotal
-            ? `<p class="envase-costo">Faltan ${cantTotal - state.cantidadEnvases} envases: +$${(precioUnitario * (cantTotal - state.cantidadEnvases)).toLocaleString("es-AR")}</p>`
+            ? `<p class="envase-costo">Faltan ${cantTotal - state.cantidadEnvases} envases: +${plata(precioUnitario * (cantTotal - state.cantidadEnvases))}</p>`
             : `<p class="envase-ok">✓ Tenés todos los envases</p>`
           }
         ` : ""}
         ${state.tieneEnvases === false
-          ? `<p class="envase-costo">Se agregarán ${cantTotal} envases: +$${(precioUnitario * cantTotal).toLocaleString("es-AR")}</p>`
+          ? `<p class="envase-costo">Se agregarán ${cantTotal} envases: +${plata(precioUnitario * cantTotal)}</p>`
           : ""
         }
       </div>
@@ -565,5 +623,5 @@ function calcularCostoEnvases() {
 function actualizarTotalConEnvases() {
   const totalEl = document.getElementById("carrito-total");
   const total = calcularTotal() + calcularCostoEnvases();
-  if (totalEl) totalEl.textContent = `$${total.toLocaleString("es-AR")}`;
+  if (totalEl) totalEl.textContent = plata(total);
 }
