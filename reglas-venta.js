@@ -48,11 +48,13 @@
 
     // SIN DESCUENTO por caja cerrada. Cada línea es una regla; el producto tiene que
     // cumplir TODO lo que diga la línea. Se puede usar: nombre (parte del nombre),
-    // cc (volumen), id, rubro, familia.
+    // cc (volumen), id, rubro, familia, retornable (true o false).
     sinDescuentoCaja: [
-      { nombre: 'BRANCA' },                // Fernet Branca (y Branca Mundial)
-      { nombre: 'CORONA', cc: 330 }        // Corona 330cc, con y sin alcohol
-      // { id: 12345 },                    // ← así se agrega un producto puntual
+      { nombre: 'BRANCA' },                           // Fernet Branca (y Branca Mundial)
+      { nombre: 'CORONA', cc: 330 },                  // Corona 330cc, con y sin alcohol
+      { retornable: true },                           // cajones retornables (cerveza y gaseosas)
+      { rubro: 'ALIMENTOS PARA MASCOTAS' }            // alimentos para animales
+      // { id: 12345 },                               // ← así se agrega un producto puntual
     ],
 
     // CALENDARIO: qué categorías llevan 10% cada día (caja cerrada).
@@ -182,12 +184,13 @@
   }
 
   function coincideRegla(p, r) {
-    if (r.id == null && !r.nombre && r.cc == null && !r.rubro && !r.familia) return false;
+    if (r.id == null && !r.nombre && r.cc == null && !r.rubro && !r.familia && r.retornable == null) return false;
     if (r.id != null && Number(r.id) !== Number(p.id)) return false;
     if (r.nombre && mayus(p.nombre).indexOf(mayus(r.nombre)) === -1) return false;
     if (r.cc != null && volumenCC(p.nombre) !== Number(r.cc)) return false;
     if (r.rubro && p.rubro !== r.rubro) return false;
     if (r.familia && p.familia !== r.familia) return false;
+    if (r.retornable != null && esRetornable(p) !== !!r.retornable) return false;
     return true;
   }
 
@@ -322,14 +325,16 @@
     return modosDe(p, fecha)[0].precio;
   }
 
-  // Aviso que se muestra en la tarjeta cuando la caja NO lleva descuento.
+  // Aviso que se muestra en la tarjeta solo cuando el producto ya trae un descuento
+  // de Chess (no se acumula con el de la caja). Los productos exentos (Fernet Branca,
+  // Corona 330cc, retornables, alimentos para animales) no muestran ningún aviso:
+  // simplemente no tienen descuento.
   function notaCaja(p, modos) {
     if (enteroPositivo(p.unidadesBulto) <= 1) return '';
     const hayCajaConDescuento = modos.some(function (m) { return m.cerrada && m.pct > 0; });
     if (hayCajaConDescuento) return '';
     const m = modos.find(function (x) { return x.cerrada; });
     const motivo = m ? m.motivoSinPct : descuentoCaja(p, diaDe()).motivo;
-    if (motivo === 'exento') return 'Sin descuento por caja';
     if (motivo === 'chess') return 'Ya tiene descuento: no se acumula';
     return '';
   }
