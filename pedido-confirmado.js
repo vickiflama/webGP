@@ -54,7 +54,7 @@ function descargarPDF() {
 }
 
 // ==================== ENVIAR EL PEDIDO POR WHATSAPP ====================
-const WSP_NUMERO = '5493482315842';   // Gran Prix
+const WSP_NUMERO = '5493482395855';   // PRUEBA (Vicky). Gran Prix: 5493482315842
 const WSP_MAX = 3500;                  // largo máximo del mensaje (WhatsApp corta los muy largos)
 
 function wspPlata(n) {
