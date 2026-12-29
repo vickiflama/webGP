@@ -36,6 +36,18 @@
       ids: [5257, 3122, 1618, 1616, 1622, 1615]   // estuches de whisky y gin
     },
 
+    // OTROS PRODUCTOS QUE SE VENDEN POR UNIDAD Y SIN MÍNIMO (igual que los aperitivos).
+    // Cada línea es una regla; el producto tiene que cumplir TODO lo que diga la línea
+    // (nombre, cc, id, rubro, familia, retornable). Lo que no figura acá lleva el
+    // mínimo de arriba (por ejemplo bazar).
+    sinMinimo: [
+      { rubro: 'ALIMENTOS PARA MASCOTAS' },             // alimentos para animales
+      { rubro: 'ESTUCHES' },                            // estuches de vinos y espumantes
+      { familia: 'VINOS', nombre: 'ESTUCHE' },          // estuches que están en otro rubro
+      { familia: 'CHAMPAGNES', nombre: 'ESTUCHE' }
+      // { id: 12345 },                                 // ← así se agrega un producto puntual
+    ],
+
     // CERVEZAS: se venden por sixpack (6) o fourpack (4). Los cajones retornables
     // (1 litro, 340cc) se venden por cajón entero.
     cerveza: {
@@ -194,6 +206,16 @@
     return true;
   }
 
+  // Se vende por unidad y SIN mínimo: los aperitivos y lo que figure en CONFIG.sinMinimo.
+  function esSinMinimo(p) {
+    if (esAperitivo(p)) return true;
+    const reglas = CONFIG.sinMinimo || [];
+    for (let i = 0; i < reglas.length; i++) {
+      if (coincideRegla(p, reglas[i])) return true;
+    }
+    return false;
+  }
+
   function categoriaDelDia(p, dia) {
     const d = CONFIG.calendario[dia];
     if (!d) return false;
@@ -309,7 +331,7 @@
         }
       }
     } else {
-      const minimo = esAperitivo(p) ? 1 : CONFIG.minimoUnidades;
+      const minimo = esSinMinimo(p) ? 1 : CONFIG.minimoUnidades;
       modos.push(modo('unidad', 1, minimo, 'Unidad',
         'Por unidad' + (minimo > 1 ? ' · mínimo ' + minimo : ''), 'Unidad', false));
       // La caja solo se ofrece aparte si lleva descuento (sin descuento da lo mismo que comprar esas unidades).
@@ -659,6 +681,7 @@
     precioBase: precioBase,
     descuentoCaja: descuentoCaja,
     esAperitivo: esAperitivo,
+    esSinMinimo: esSinMinimo,
     esCerveza: esCerveza,
     esRetornable: esRetornable,
     unidadesPack: unidadesPack,
