@@ -966,3 +966,39 @@
   color: #2e9a3a;
   font-weight: 600;
 }
+
+
+/* ENVÍO DEL PEDIDO POR WHATSAPP (pantalla de pedido confirmado) */
+.wsp-envio {
+    text-align: center;
+    margin: 8px 0 22px;
+}
+
+.wsp-envio p {
+    margin: 0 0 12px;
+    color: #1A3D6B;
+    font-size: 15px;
+}
+
+.btn-wsp-pedido {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    padding: 15px 34px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: var(--font);
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-wsp-pedido:hover {
+    background: #1ebe5a;
+}
+
+.btn-wsp-pedido i {
+    font-size: 22px;
+}
