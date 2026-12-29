@@ -681,9 +681,9 @@
     const g = CONFIG.descuentoCaja;
     const x = CONFIG.descuentoCajaDia;
     if (cal) {
-      return '<b>HOY ' + DIAS_TXT[dia] + ':</b> <span class="b10">' + x + '% OFF</span> en cajas cerradas de <b>' +
+      return '<b>HOY ' + DIAS_TXT[dia] + ':</b> <span class="b10">' + x + '% OFF</span> en cajas cerradas de<br><b class="rubros">' +
         esc(cal.titulo) + '</b><br><span class="resto">Las demás cajas cerradas: <b>' + g +
-        '% OFF</b> · No acumulable con otras promociones</span>';
+        '% OFF</b><br>No acumulable con otras promociones</span>';
     }
     return '<b>HOY ' + DIAS_TXT[dia] + ':</b> <span class="b10">' + g + '% OFF</span> en todas las cajas cerradas' +
       '<br><span class="resto">No acumulable con otras promociones</span>';

@@ -536,7 +536,7 @@
   width: fit-content;
   max-width: calc(100% - 40px);
   text-align: center;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -553,9 +553,16 @@
   white-space: nowrap;
 }
 
+.banner-dia .rubros {
+  display: inline-block;
+  font-size: 23px;
+  line-height: 1.35;
+  margin: 3px 0 4px;
+}
+
 .banner-dia .resto {
   opacity: .9;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /* Tarjeta de producto con formas de compra */
@@ -657,6 +664,14 @@
     margin: 10px auto 0;
     max-width: calc(100% - 24px);
     padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .banner-dia .rubros {
+    font-size: 18px;
+  }
+
+  .banner-dia .resto {
     font-size: 12px;
   }
 
