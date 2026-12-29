@@ -1,7 +1,7 @@
 // ==================== FIREBASE CONFIG ====================
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { getFirestore, collection, addDoc, doc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, doc, getDoc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyAlVuVENd77eqQO-EjrvPQ-ppXISZ0qZYA",
@@ -248,6 +248,20 @@ async function guardarPedido(pedido) {
         const nroPedido = `GP-${fechaStr}-${String(numero).padStart(4, '0')}`;
 
         pedido.nroPedido = nroPedido;
+
+        // DNI/CUIT y celular del cliente (los cargó al registrarse): van con el pedido
+        try {
+            if (user) {
+                const perfil = await getDoc(doc(db, 'usuarios', user.uid));
+                if (perfil.exists()) {
+                    pedido.clienteDni = perfil.data().dni || '';
+                    pedido.clienteCelular = perfil.data().celular || '';
+                }
+            }
+        } catch (errorPerfil) {
+            console.error('No se pudo leer el perfil del cliente:', errorPerfil);
+        }
+        localStorage.setItem('ultimoPedido', JSON.stringify(pedido));
 
         if (user) {
             await addDoc(collection(db, 'pedidos'), {

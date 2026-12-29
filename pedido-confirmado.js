@@ -32,7 +32,7 @@ document.getElementById('conf-reemplazo').textContent = pedido.reemplazo || '-';
 
 // Pago
 document.getElementById('conf-pago').textContent =
-    (pedido.pago || '-') + (pedido.factura ? ' + Factura' : '');
+    (pedido.pago || '-');
 
 // Envío
 if (pedido.tipoEnvio === 'retiro') {
@@ -74,9 +74,10 @@ function wspMensaje() {
     const cabecera = [
         '*Pedido' + (nro ? ' N° ' + nro : '') + ' · Gran Prix Mayorista*',
         cliente ? 'Cliente: ' + cliente : '',
+        pedido.clienteDni ? 'DNI/CUIT: ' + pedido.clienteDni : '',
         '',
         '*Productos*'
-    ].filter(function (x, i) { return i !== 1 || x; });
+    ].filter(function (x, i) { return (i !== 1 && i !== 2) || x; });
 
     const pie = [''];
     if (pedido.costoEnvases > 0) pie.push('Envases retornables: +' + wspPlata(pedido.costoEnvases));
@@ -90,7 +91,7 @@ function wspMensaje() {
         if (pedido.turno) pie.push('Turno: ' + pedido.turno);
         if (d.telefono) pie.push('Tel: ' + d.telefono);
     }
-    pie.push('Pago: ' + (pedido.pago || '-') + (pedido.factura ? ' + Factura' : ''));
+    pie.push('Pago: ' + (pedido.pago || '-'));
     pie.push('Si falta algo: ' + (pedido.reemplazo || '-'));
 
     function lineas(compacto) {

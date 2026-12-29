@@ -133,18 +133,6 @@ function validarPaso4() {
     mostrarAlerta("alerta-paso4", "Seleccioná un método de pago.");
     return false;
   }
-  const factura = document.getElementById("check-factura").checked;
-  if (factura) {
-    const cuit = document.getElementById("fact-cuit").value.trim();
-    const razon = document.getElementById("fact-razon").value.trim();
-    if (!cuit || !razon) {
-      mostrarAlerta(
-        "alerta-paso4",
-        "Completá el CUIT y la razón social para la factura.",
-      );
-      return false;
-    }
-  }
   return true;
 }
 
@@ -321,16 +309,8 @@ function seleccionarDia(el, fecha) {
   document.getElementById("franjas-wrap").style.display = "block";
 }
 
-// ==================== FACTURA ====================
+// ==================== INICIO ====================
 document.addEventListener("DOMContentLoaded", function () {
-  const checkFactura = document.getElementById("check-factura");
-  if (checkFactura) {
-    checkFactura.addEventListener("change", function () {
-      document.getElementById("form-factura").style.display = this.checked
-        ? "block"
-        : "none";
-    });
-  }
   renderizarCarrito();
   generarCalendario();
   actualizarPreciosCarrito(true);
@@ -398,9 +378,8 @@ function armarResumen() {
     transferencia: "Transferencia bancaria",
     tarjeta: "Tarjeta de débito/crédito",
   };
-  const factura = document.getElementById("check-factura").checked;
   document.getElementById("resumen-pago").textContent =
-    (pago ? textosPago[pago.value] : "-") + (factura ? " + Factura" : "");
+    pago ? textosPago[pago.value] : "-";
 }
 
 // ==================== CONFIRMAR ====================
@@ -427,7 +406,6 @@ async function confirmarPedido() {
     const reemplazo = document.querySelector('input[name="reemplazo"]:checked');
     const pago = document.querySelector('input[name="pago"]:checked');
     const franja = document.querySelector('input[name="franja"]:checked');
-    const factura = document.getElementById("check-factura").checked;
 
     const textosPago = {
       efectivo: "Efectivo",
@@ -448,7 +426,6 @@ async function confirmarPedido() {
       reemplazo: textosReemplazo[reemplazo?.value] || "-",
       tipoEnvio: envio?.value,
       pago: textosPago[pago?.value] || "-",
-      factura: factura,
       fecha: new Date().toISOString(),
       estado: "pendiente",
     };
