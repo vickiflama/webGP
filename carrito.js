@@ -214,6 +214,7 @@ function cambiarCantidadCarrito(index, cambio) {
   const minimo = carritoData[index].minimo || 1;
   carritoData[index].cantidad = Math.max(minimo, carritoData[index].cantidad + cambio);
   renderizarCarrito();
+  actualizarPreciosCarrito(false);   // si llegó a una caja completa, pasa a caja con descuento
 }
 
 // Vuelve a calcular los precios con las reglas de HOY (los descuentos por caja dependen del día).

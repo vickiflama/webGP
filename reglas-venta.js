@@ -406,9 +406,50 @@
     } else {
       carrito.push(nueva);
     }
+    agruparCajas(carrito, [p]);
     guardarCarrito(carrito);
     if (typeof global.actualizarPanelCarrito === 'function') global.actualizarPanelCarrito();
     return nueva;
+  }
+
+  // Si en una línea "por unidad" hay una o más cajas completas y la caja tiene descuento,
+  // esas unidades pasan solas a caja cerrada (13 de una caja x12 = 1 caja con descuento + 1 unidad).
+  // Devuelve cuántas líneas se tocaron.
+  function agruparCajas(lineas, productos, fecha) {
+    const porId = {};
+    (productos || []).forEach(function (p) { porId[p.id] = p; });
+    let cambios = 0;
+    for (let i = 0; i < lineas.length; i++) {
+      const l = lineas[i];
+      if (l.modo !== 'unidad') continue;
+      const p = porId[l.id];
+      if (!p) continue;
+      const bulto = enteroPositivo(p.unidadesBulto);
+      const cant = parseInt(l.cantidad, 10) || 0;
+      if (bulto <= 1 || cant < bulto) continue;
+      const modos = modosDe(p, fecha);
+      const caja = modos.find(function (x) { return x.clave === 'caja' && x.cerrada && x.pct > 0 && x.unidades === bulto; });
+      if (!caja) continue;
+      const cajas = Math.floor(cant / bulto);
+      const resto = cant - cajas * bulto;
+      const existe = lineas.find(function (x) { return x !== l && x.id === l.id && x.modo === 'caja' && x.unidades === bulto; });
+      if (existe) {
+        existe.cantidad = (parseInt(existe.cantidad, 10) || 0) + cajas;
+        Object.assign(existe, lineaDe(p, caja, existe.cantidad));
+      } else {
+        lineas.splice(i, 0, lineaDe(p, caja, cajas));
+        i++;
+      }
+      if (resto > 0) {
+        l.cantidad = resto;
+        if (resto < l.minimo) { l.minimo = 1; l.resto = true; }   // el mínimo ya se cumplió con la caja
+      } else {
+        lineas.splice(i, 1);
+        i--;
+      }
+      cambios++;
+    }
+    return cambios;
   }
 
   // Vuelve a calcular el precio de cada línea con las reglas de HOY.
@@ -450,9 +491,10 @@
       }
 
       const nueva = lineaDe(p, m, cantidad);
+      if (l.resto && m.clave === 'unidad') { nueva.cantidad = cantidad; nueva.minimo = 1; nueva.resto = true; }
       const cambioPrecio = !l.modo || l.precio !== nueva.precio || l.pct !== nueva.pct;
       const igual = !cambioPrecio && l.nombre === nueva.nombre && l.cantidad === nueva.cantidad &&
-        l.minimo === nueva.minimo && l.precioLista === nueva.precioLista;
+        l.minimo === nueva.minimo && l.precioLista === nueva.precioLista && !!l.resto === !!nueva.resto;
       if (!igual) Object.assign(l, nueva);
       if (cambioPrecio) cambios++;
     });
@@ -471,6 +513,7 @@
         i--;
       }
     }
+    cambios += agruparCajas(lineas, productos, fecha);
     return cambios;
   }
 
@@ -689,6 +732,7 @@
     lineaDe: lineaDe,
     agregar: agregar,
     repreciar: repreciar,
+    agruparCajas: agruparCajas,
     ahorro: ahorro,
     leerCarrito: leerCarrito,
     guardarCarrito: guardarCarrito,
