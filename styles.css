@@ -1383,6 +1383,10 @@ body {
   color: var(--white);
 }
 
+.bienvenida-caja:focus {
+  outline: none;
+}
+
 .bienvenida-btn:focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 2px;

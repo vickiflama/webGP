@@ -23,8 +23,8 @@
   el.hidden = false;
   document.body.style.overflow = 'hidden';
   document.addEventListener('keydown', alTeclear);
-  var primero = el.querySelector('a');
-  if (primero) primero.focus();
+  var caja = el.querySelector('.bienvenida-caja');
+  if (caja) caja.focus();   // el foco entra al cartel sin marcar ningún botón
 
   // Toca afuera de la caja, o un botón: se cierra y no vuelve a salir.
   el.addEventListener('click', function (e) {
