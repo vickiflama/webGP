@@ -8,6 +8,10 @@
 
   var previo = document.activeElement;
 
+  // Si el navegador todavía tiene guardada una versión vieja de styles.css, el cartel saldría
+  // sin diseño al pie de la página: en ese caso no se muestra (y no se marca como visto).
+  function conEstilos() { return window.getComputedStyle(el).position === 'fixed'; }
+
   function cerrar() {
     el.hidden = true;
     document.body.style.overflow = '';
@@ -20,6 +24,7 @@
     if (e.key === 'Escape') cerrar();
   }
 
+  if (!conEstilos()) return;
   el.hidden = false;
   document.body.style.overflow = 'hidden';
   document.addEventListener('keydown', alTeclear);
