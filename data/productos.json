@@ -1,6 +1,6 @@
 {
-  "ultima_actualizacion": "2026-12-31T16:55:40.730Z",
-  "total": 3030,
+  "ultima_actualizacion": "2027-01-01T17:01:26.914Z",
+  "total": 3029,
   "envases": {
     "2776": {
       "precio": 24000,
@@ -3409,7 +3409,7 @@
       "rubro": "CONSERVAS Y COMESTIBLES",
       "precio": 51096,
       "descuento": 0,
-      "stock": 14,
+      "stock": 13,
       "retornable": null
     },
     {
@@ -5209,7 +5209,7 @@
       "rubro": "GASEOSAS",
       "precio": 23994,
       "descuento": 0,
-      "stock": 65,
+      "stock": 67,
       "retornable": null
     },
     {
@@ -6037,7 +6037,7 @@
       "rubro": "GASEOSAS",
       "precio": 31360,
       "descuento": 0,
-      "stock": 13,
+      "stock": 12,
       "retornable": {
         "idEnvase": 11071,
         "cantEnvases": 8
@@ -9367,7 +9367,7 @@
       "rubro": "JUGOS",
       "precio": 18114.6,
       "descuento": 0,
-      "stock": 6,
+      "stock": 12,
       "retornable": null
     },
     {
@@ -12979,7 +12979,7 @@
       "rubro": "PRODUCTOS NAVIDEÑOS",
       "precio": 23652.672,
       "descuento": 15,
-      "stock": 17,
+      "stock": 11,
       "retornable": null
     },
     {
@@ -13207,7 +13207,7 @@
       "rubro": "PRODUCTOS NAVIDEÑOS",
       "precio": 23652.672,
       "descuento": 15,
-      "stock": 14,
+      "stock": 11,
       "retornable": null
     },
     {
@@ -13291,7 +13291,7 @@
       "rubro": "PRODUCTOS NAVIDEÑOS",
       "precio": 23652.672,
       "descuento": 15,
-      "stock": 4,
+      "stock": 12,
       "retornable": null
     },
     {
@@ -15094,7 +15094,7 @@
       "rubro": "APERITIVOS",
       "precio": 50080.387,
       "descuento": 0,
-      "stock": 27,
+      "stock": 21,
       "retornable": null
     },
     {
@@ -17926,7 +17926,7 @@
       "rubro": "JUGOS",
       "precio": 94800.269,
       "descuento": 11.524,
-      "stock": 12,
+      "stock": 11,
       "retornable": null
     },
     {
@@ -17974,7 +17974,7 @@
       "rubro": "JUGOS",
       "precio": 94800.269,
       "descuento": 11.524,
-      "stock": 9,
+      "stock": 8,
       "retornable": null
     },
     {
@@ -18957,18 +18957,6 @@
       "familia": "VINOS",
       "rubro": "VINOS",
       "precio": 94664.701,
-      "descuento": 0,
-      "stock": 1,
-      "retornable": null
-    },
-    {
-      "id": 3755,
-      "nombre": "PERDIX GIN LONDON DRY 4*750 CC",
-      "unidadesBulto": 4,
-      "codBarra": "7798123975369",
-      "familia": "APERITIVOS",
-      "rubro": "BEBIDAS BLANCAS Y LICORES",
-      "precio": 115600.002,
       "descuento": 0,
       "stock": 1,
       "retornable": null
@@ -22246,7 +22234,7 @@
       "rubro": "VINOS",
       "precio": 26805.328,
       "descuento": 0,
-      "stock": 128,
+      "stock": 127,
       "retornable": null
     },
     {
@@ -26902,7 +26890,7 @@
       "rubro": "VINOS",
       "precio": 84479.998,
       "descuento": 0,
-      "stock": 28,
+      "stock": 32,
       "retornable": null
     },
     {
@@ -27178,7 +27166,7 @@
       "rubro": "VINOS",
       "precio": 49707.411,
       "descuento": 0,
-      "stock": 8,
+      "stock": 12,
       "retornable": null
     },
     {
@@ -27226,7 +27214,7 @@
       "rubro": "VINOS",
       "precio": 66084.443,
       "descuento": 0,
-      "stock": 10,
+      "stock": 7,
       "retornable": null
     },
     {
@@ -32035,7 +32023,7 @@
       "rubro": "GASEOSAS",
       "precio": 15094.679,
       "descuento": 12.927,
-      "stock": 37,
+      "stock": 39,
       "retornable": null
     },
     {
@@ -32347,7 +32335,7 @@
       "rubro": "CERVEZAS",
       "precio": 44412.9,
       "descuento": 5,
-      "stock": 161,
+      "stock": 155,
       "retornable": null
     },
     {
@@ -32359,7 +32347,7 @@
       "rubro": "CERVEZAS",
       "precio": 38640,
       "descuento": 0,
-      "stock": 101,
+      "stock": 100,
       "retornable": {
         "idEnvase": 2776,
         "cantEnvases": 12
@@ -33922,7 +33910,7 @@
       "rubro": "VINOS",
       "precio": 41940,
       "descuento": 0,
-      "stock": 36,
+      "stock": 35,
       "retornable": null
     },
     {
@@ -33958,7 +33946,7 @@
       "rubro": "VINOS",
       "precio": 44994,
       "descuento": 0,
-      "stock": 16,
+      "stock": 15,
       "retornable": null
     },
     {
@@ -35290,7 +35278,7 @@
       "rubro": "GALLETAS",
       "precio": 21540,
       "descuento": 0,
-      "stock": 11,
+      "stock": 9,
       "retornable": null
     },
     {
@@ -35821,7 +35809,7 @@
       "rubro": "CHAMPAGNE",
       "precio": 60396.364,
       "descuento": 0,
-      "stock": 7,
+      "stock": 4,
       "retornable": null
     },
     {
@@ -35893,7 +35881,7 @@
       "rubro": "VINOS",
       "precio": 44994,
       "descuento": 0,
-      "stock": 11,
+      "stock": 14,
       "retornable": null
     },
     {
